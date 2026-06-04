@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Brief Studio — D2C Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0e0e;
+  --paper: #f5f0e8;
+  --paper-dark: #ede8dc;
+  --cream: #faf7f2;
+  --accent-dk: #2a0c02;
+  --muted: #6b6560;
+  --muted2: #9a938c;
+  --line: rgba(0,0,0,0.12);
+  --line2: rgba(0,0,0,0.06);
+
+  --dotkey-h: #1c4a1e;
+  --dotkey-a: #3d8c41;
+  --dotkey-bg: #e8f2e8;
+  --dotkey-light: #f2f8f2;
+
+  --deca-h: #0c2d5c;
+  --deca-a: #1a5fb4;
+  --deca-bg: #e4edf8;
+  --deca-light: #f0f5fc;
+
+  --slurrp-h: #5c2800;
+  --slurrp-a: #c0580a;
+  --slurrp-bg: #fdf0e4;
+  --slurrp-light: #fef8f2;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: 0.4;
+}
+
+/* ── HEADER ── */
+.site-header {
+  padding: 4rem 5vw 3rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-left {}
+.header-eyebrow {
+  font-family: 'Syne Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.header-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+.header-right {
+  text-align: right;
+  max-width: 260px;
+}
+.header-right p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 400;
+}
+.header-right .tag {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted2);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ── BRAND NAV ── */
+.brand-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.brand-tab {
+  padding: 2rem 5vw;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  border-right: 1px solid var(--line);
+  transition: background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.brand-tab:last-child { border-right: none; }
+.brand-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.brand-tab.dk::after { background: var(--dotkey-a); }
+.brand-tab.dc::after { background: var(--deca-a); }
+.brand-tab.sf::after { background: var(--slurrp-a); }
+.brand-tab.active::after { transform: scaleX(1); }
+.brand-tab.active { background: var(--cream); }
+.brand-tab:hover:not(.active) { background: var(--paper-dark); }
+
+.tab-num {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+.tab-brand {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  display: block;
+  margin-bottom: 2px;
+}
+.tab-category {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── BRAND SECTION ── */
+.brand-section { display: none; }
+.brand-section.active { display: block; }
+
+/* ── BRAND INTRO ── */
+.brand-intro {
+  padding: 3rem 5vw 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.brand-intro-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  flex: 0 0 auto;
+}
+.brand-intro-name .line2 { font-style: italic; }
+.brand-intro-meta {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+.brand-intro-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 400;
+  max-width: 420px;
+}
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+  width: fit-content;
+}
+.brand-pill.dk { background: var(--dotkey-bg); color: var(--dotkey-h); }
+.brand-pill.dc { background: var(--deca-bg); color: var(--deca-h); }
+.brand-pill.sf { background: var(--slurrp-bg); color: var(--slurrp-h); }
+
+/* ── FUNNEL NAV ── */
+.funnel-nav {
+  display: flex;
+  gap: 0;
+  padding: 0 5vw;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+.funnel-tab {
+  padding: 1.25rem 2rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 1px;
+}
+.funnel-tab:hover { color: var(--ink); }
+.funnel-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+.funnel-tab .f-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--muted2);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* ── BRIEF PANELS ── */
+.brief-panels { display: none; }
+.brand-section.active .brief-panels { display: block; }
+.brief-panel { display: none; }
+.brief-panel.active { display: block; }
+
+/* ── BRIEF LAYOUT ── */
+.brief-body {
+  padding: 3rem 5vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+@media (max-width: 800px) {
+  .brief-body { grid-template-columns: 1fr; gap: 2rem; }
+  .brand-nav { grid-template-columns: 1fr; }
+  .funnel-nav { flex-direction: column; }
+}
+
+.brief-col {}
+
+/* ── SECTION BLOCKS ── */
+.s-block {
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.4s ease both;
+}
+.s-block:nth-child(1) { animation-delay: 0.05s; }
+.s-block:nth-child(2) { animation-delay: 0.1s; }
+.s-block:nth-child(3) { animation-delay: 0.15s; }
+.s-block:nth-child(4) { animation-delay: 0.2s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.s-label {
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.s-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.s-text {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.75;
+  font-weight: 400;
+}
+.s-text strong { font-weight: 600; }
+
+/* ── HOOK CARDS ── */
+.hook-cards { display: flex; flex-direction: column; gap: 10px; }
+.hook-card {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  background: var(--cream);
+  position: relative;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.hook-card:hover {
+  border-color: rgba(0,0,0,0.2);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+.hook-card-accent {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 4px 0 0 4px;
+}
+.hook-num {
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted2);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.hook-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.hook-text .hook-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+  font-style: italic;
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+/* ── COPY ANGLE ── */
+.copy-box {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem;
+  background: var(--cream);
+}
+.copy-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.copy-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ── FORMAT BADGE ── */
+.format-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+.format-badge {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  border-radius: 2px;
+  font-weight: 400;
+}
+.fmt-reel { background: #e8f4e8; color: #1a5c1a; border: 1px solid #c0ddc0; }
+.fmt-static { background: #e4eef8; color: #1a4a8c; border: 1px solid #b8d0ec; }
+.fmt-carousel { background: #fdf2e0; color: #7c4a00; border: 1px solid #e8c880; }
+.fmt-dpa { background: #f2e8f8; color: #5c1a7c; border: 1px solid #d4b0e8; }
+
+.rationale-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+/* ── METRICS ── */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.metric-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+.metric-card:hover { border-color: rgba(0,0,0,0.2); }
+.metric-label {
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 6px;
+}
+.metric-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+/* ── VISUAL DIRECTION ── */
+.visual-box {
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid transparent;
+}
+.visual-box p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.visual-box.dk { background: var(--dotkey-light); border-color: rgba(61,140,65,0.2); }
+.visual-box.dc { background: var(--deca-light); border-color: rgba(26,95,180,0.2); }
+.visual-box.sf { background: var(--slurrp-light); border-color: rgba(192,88,10,0.2); }
+
+/* ── BRIEF STAGE HEADER ── */
+.stage-header {
+  padding: 2rem 5vw 1.5rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--cream);
+}
+.stage-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stage-badge {
+  font-family: 'Syne Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+.stage-badge.awareness { background: #e0f4ee; color: #0a5c3c; border: 1px solid #9dd4be; }
+.stage-badge.consideration { background: #e4eef8; color: #0c3a7c; border: 1px solid #a8c8ec; }
+.stage-badge.conversion { background: #fde8e0; color: #7c2000; border: 1px solid #e8b0a0; }
+.stage-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.stage-objective {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 480px;
+  font-weight: 400;
+}
+
+/* ── DIVIDER ── */
+.hdivider {
+  height: 1px;
+  background: var(--line2);
+  margin: 0 5vw;
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 5vw;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-left {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--muted);
+}
+.footer-right {
+  font-family: 'Syne Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  letter-spacing: 0.15em;
+}
+
+/* ── PROGRESS BAR ── */
+.funnel-progress {
+  display: flex;
+  gap: 0;
+  height: 4px;
+}
+.fp-seg {
+  flex: 1;
+  background: var(--line);
+  transition: background 0.3s;
+}
+.fp-seg.done { }
+.brand-section[data-brand="dotkey"] .fp-seg.done { background: var(--dotkey-a); }
+.brand-section[data-brand="decathlon"] .fp-seg.done { background: var(--deca-a); }
+.brand-section[data-brand="slurrp"] .fp-seg.done { background: var(--slurrp-a); }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="header-eyebrow">Portfolio · Creative Strategy</div>
+    <h1 class="header-title">Creative<br><em>Brief Studio</em></h1>
+  </div>
+  <div class="header-right">
+    <p>Full-funnel creative briefs for three D2C brands — awareness through conversion. Each brief covers hooks, visual direction, copy angle, format rationale, and success metrics.</p>
+    <span class="tag">3 Brands · 9 Briefs · 2025</span>
+  </div>
+</header>
+
+<!-- BRAND NAV -->
+<nav class="brand-nav">
+  <button class="brand-tab dk active" onclick="switchBrand('dotkey')">
+    <div class="tab-num">01 / Skincare</div>
+    <span class="tab-brand">Dot & Key</span>
+    <span class="tab-category">Ingredient-forward skincare</span>
+  </button>
+  <button class="brand-tab dc" onclick="switchBrand('decathlon')">
+    <div class="tab-num">02 / Fitness</div>
+    <span class="tab-brand">Decathlon</span>
+    <span class="tab-category">Democratising sport</span>
+  </button>
+  <button class="brand-tab sf" onclick="switchBrand('slurrp')">
+    <div class="tab-num">03 / Food</div>
+    <span class="tab-brand">Slurrp Farm</span>
+    <span class="tab-category">Millet-based kids nutrition</span>
+  </button>
+</nav>
+
+<!-- ═══════════════ DOT & KEY ═══════════════ -->
+<section class="brand-section active" data-brand="dotkey" id="s-dotkey">
+  <div class="brand-intro">
+    <div>
+      <div class="brand-intro-name">Dot &amp;<br><span class="line2">Key</span></div>
+    </div>
+    <div class="brand-intro-meta">
+      <span class="brand-pill dk">● Skincare</span>
+      <p class="brand-intro-desc">Science-led, ingredient-forward skincare for the aware Indian consumer. Built on the premise that skincare labels should read like a grocery list, not a chemistry paper.</p>
+    </div>
+  </div>
+
+  <nav class="funnel-nav" id="fnav-dotkey">
+    <button class="funnel-tab active" onclick="switchStage('dotkey','awareness',0)">
+      Awareness <span class="f-sub">Top of funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('dotkey','consideration',1)">
+      Consideration <span class="f-sub">Mid funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('dotkey','conversion',2)">
+      Conversion <span class="f-sub">Bottom of funnel</span>
+    </button>
+  </nav>
+  <div class="funnel-progress" id="fp-dotkey">
+    <div class="fp-seg done"></div><div class="fp-seg"></div><div class="fp-seg"></div>
+  </div>
+
+  <div class="brief-panels" id="bp-dotkey">
+
+    <!-- DK · AWARENESS -->
+    <div class="brief-panel active" id="dotkey-awareness">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge awareness">Awareness</span>
+            <span class="stage-title">Make them stop scrolling</span>
+          </div>
+        </div>
+        <p class="stage-objective">Build brand recall among 18–28F skincare explorers who don't know Dot & Key yet. Plant the "ingredient intelligence" positioning in a category full of noise.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 01 · Curiosity</div>
+                <div class="hook-text"><span class="hook-headline">"Your fridge has better skincare than your moisturiser."</span>Disruptive cold open with a domestic scene. Stops the scroll with something familiar made strange.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 02 · Identity</div>
+                <div class="hook-text"><span class="hook-headline">"Dermatologist's daughter? Or just someone who reads labels."</span>Targets the self-educated skincare nerd archetype — an identity hook, not a product hook.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 03 · Visual Contrast</div>
+                <div class="hook-text"><span class="hook-headline">Side-by-side ingredient lists — no voiceover needed.</span>Generic cream (30 unreadable chemicals) vs. Dot & Key (5 you know). Pure visual tension. Lets the data speak.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Skincare that reads like a grocery list, not a chemistry paper."</div>
+              <p class="copy-desc">Tone: Confident, witty, curious-not-preachy. No fear-mongering about "chemicals." Celebrates knowledge and ingredient literacy. Body copy is optional at awareness — the visual should do 90% of the work.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dk">
+              <p>Macro ingredient shots — cross-sections of watermelon, hyaluronic droplets, vitamin C slices. Oversaturated produce tones against clinical white. Movement: slow-motion serum pour. Aesthetic ref: Glossier × Ganni — playful but precise. No talking heads. Product appears only in the final 3 seconds.</p>
+            </div>
+          </div>
+
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-reel">Reel · 15s</span>
+            </div>
+            <p class="rationale-text">Awareness needs reach, not depth. A 15s Reel optimises for video completion and shares. The ingredient visual hook is Reel-native: dopamine-triggering macro footage + a single punchy super at frame 12. Static won't carry the sensory "wow" this brief needs.</p>
+          </div>
+
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">Video completion ≥ 40%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Saves + shares ÷ reach</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Awareness signal</div>
+                <div class="metric-value">Brand search lift (Meta study)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Efficiency</div>
+                <div class="metric-value">CPM ≤ ₹80</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DK · CONSIDERATION -->
+    <div class="brief-panel" id="dotkey-consideration">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge consideration">Consideration</span>
+            <span class="stage-title">Build informed intent</span>
+          </div>
+        </div>
+        <p class="stage-objective">Convert warm audiences (video viewers, profile visitors) from "interesting brand" to "I need this specific product." Educate without lecturing.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 01 · Problem-first</div>
+                <div class="hook-text"><span class="hook-headline">"I tried 9 vitamin C serums. 8 gave me purging. This changed everything."</span>UGC-style open with real texture. Warm audiences are ready for a longer, more personal story.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 02 · Science made simple</div>
+                <div class="hook-text"><span class="hook-headline">"2% Kojic Acid. 5% Niacinamide. 0% confusion."</span>Ingredient rationale via text overlay on skin close-up. Delivers the science without the lecture.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 03 · Social proof stacking</div>
+                <div class="hook-text"><span class="hook-headline">5 UGC creators, same product, different skin tones.</span>Fast-cut montage builds inclusivity and proof simultaneously. The product works for faces like theirs.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Built for your exact skin problem. Here's the science behind why it works."</div>
+              <p class="copy-desc">Tone: Educational peer, not salesperson. Acknowledge the problem first. Mid-funnel copy can run 90–150 words — the audience is warm and genuinely curious. CTA: "See full ingredient breakdown" → PDP.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dk">
+              <p>Before/after skin close-ups — honest, non-airbrushed skin texture. Flat-lay product styling with ingredient callout text overlays in Dot & Key teal. Mix of studio and "real bathroom shelf" settings. Overly polished visuals kill trust at this stage. UGC-aesthetic even when brand-produced.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-carousel">Carousel · 5–7 slides</span>
+            </div>
+            <p class="rationale-text">Consideration needs dwell time. Carousel forces swipe interaction, signalling genuine intent to the algorithm. Each slide = one ingredient benefit. Final slide = product + CTA. Carousel also allows A/B testing individual benefit hooks without reshooting.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">Link CTR ≥ 2.5%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Carousel swipe-through rate</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Quality signal</div>
+                <div class="metric-value">Add-to-cart from ad traffic</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CPC ≤ ₹12</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DK · CONVERSION -->
+    <div class="brief-panel" id="dotkey-conversion">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge conversion">Conversion</span>
+            <span class="stage-title">Remove the last friction</span>
+          </div>
+        </div>
+        <p class="stage-objective">Retarget cart abandoners, PDP viewers, and 3-day non-converters. Address the final "do I really need this?" hesitation with price reframing and social proof.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 01 · Quiet urgency</div>
+                <div class="hook-text"><span class="hook-headline">"You left something behind."</span>Dynamic product ad with the exact item they viewed. Minimal copy. Direct without being pushy.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 02 · Value reframe</div>
+                <div class="hook-text"><span class="hook-headline">"₹699 for 90 days of clear skin. That's ₹7.76 per day."</span>Breaks the "expensive" mental block by reframing the price per outcome. Works especially well for hesitant first-time buyers.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--dotkey-a)"></div>
+                <div class="hook-num">Hook 03 · Risk removal</div>
+                <div class="hook-text"><span class="hook-headline">"10,000+ people with your skin type saw results by week 4."</span>Review aggregation as reassurance. Turns hesitation into permission to try.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Still thinking about it? Here's what week six looks like."</div>
+              <p class="copy-desc">Tone: Warm nudge, not pressure. Lead with social proof or value math. Include an offer if margin allows (free shipping / GWP). CTA: "Complete your order" — not "Shop Now." Specificity converts.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dk">
+              <p>Minimal. Product-forward. Clean white background with the product hero, star rating, and a single review pull-quote. Optional: 6s looping skin result Reel (subtle, not dramatic). Dynamic product ads for SKU-level retargeting. No new concepts — reinforce what they saw on the PDP.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-dpa">Static DPA</span>
+              <span class="format-badge fmt-reel">6s Reel</span>
+            </div>
+            <p class="rationale-text">Conversion audiences are already sold conceptually — speed is the priority. Dynamic Product Ads serve the exact SKU they viewed. The 6s Reel handles emotional closure ("imagine week 6"). Two-format pairing covers rational reminder + emotional nudge in one retargeting sequence.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">ROAS ≥ 3.5×</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Cart recovery rate</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CAC ≤ ₹350</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Fatigue control</div>
+                <div class="metric-value">Frequency ≤ 3.5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /bp-dotkey -->
+</section>
+
+<!-- ═══════════════ DECATHLON ═══════════════ -->
+<section class="brand-section" data-brand="decathlon" id="s-decathlon">
+  <div class="brand-intro">
+    <div>
+      <div class="brand-intro-name">Deca-<br><span class="line2">thlon</span></div>
+    </div>
+    <div class="brand-intro-meta">
+      <span class="brand-pill dc">● Fitness</span>
+      <p class="brand-intro-desc">Democratising sport for every Indian. Quality gear at prices that don't require a second mortgage — and the permission to be a beginner.</p>
+    </div>
+  </div>
+
+  <nav class="funnel-nav" id="fnav-decathlon">
+    <button class="funnel-tab active" onclick="switchStage('decathlon','awareness',0)">
+      Awareness <span class="f-sub">Top of funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('decathlon','consideration',1)">
+      Consideration <span class="f-sub">Mid funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('decathlon','conversion',2)">
+      Conversion <span class="f-sub">Bottom of funnel</span>
+    </button>
+  </nav>
+  <div class="funnel-progress" id="fp-decathlon">
+    <div class="fp-seg done"></div><div class="fp-seg"></div><div class="fp-seg"></div>
+  </div>
+
+  <div class="brief-panels" id="bp-decathlon">
+
+    <!-- DC · AWARENESS -->
+    <div class="brief-panel active" id="decathlon-awareness">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge awareness">Awareness</span>
+            <span class="stage-title">Sport is for everyone</span>
+          </div>
+        </div>
+        <p class="stage-objective">Reach the "aspiring but intimidated" segment — Indians who want to start a sport but feel the category belongs to serious athletes. Reframe Decathlon as the brand for beginners.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 01 · Price democracy</div>
+                <div class="hook-text"><span class="hook-headline">"The best cycling helmet costs ₹3,999. Or you can start with ours at ₹499."</span>Direct challenge to the premium sports narrative. Works because it's honest, not defensive.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 02 · Normalisation</div>
+                <div class="hook-text"><span class="hook-headline">A 40-year-old woman buying her first badminton racket. Slow motion. No voiceover.</span>Super: "Every athlete started somewhere." Emotion over product — this is the brand story.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 03 · Culture shift</div>
+                <div class="hook-text"><span class="hook-headline">"Indian parents didn't raise us to be athletes. We're doing it anyway."</span>Taps into the generational shift toward personal fitness as identity. Highly shareable.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Sport isn't for the fit. It's how you get there."</div>
+              <p class="copy-desc">Tone: Encouraging, unpretentious, slightly rebellious against fitness elitism. No performance claims. Pure access and permission narrative. Decathlon as the unlocking brand, not the aspirational one.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dc">
+              <p>Real people, real bodies, real effort — no six-packs. Locations: apartment balconies, local parks, building staircases. Bright Decathlon blue as the through-line. Hand-held camera energy. Sweat is genuine, not CGI. Avoid anything that looks like a Nike ad — the competitive advantage is relatability, not aspiration.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-reel">Reel · 20–30s</span>
+              <span class="format-badge fmt-static">6s Bumper cut</span>
+            </div>
+            <p class="rationale-text">The normalisation narrative needs enough time to land. A montage Reel (5–7 real people, 3s each) builds inclusivity at scale. The longer format also self-qualifies intent — people who watch 25s are real prospects. Pair with a 6s bumper for pure reach.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">3s view rate ≥ 35%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Profile visits from ad</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Awareness signal</div>
+                <div class="metric-value">Branded search uplift</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Efficiency</div>
+                <div class="metric-value">CPM ≤ ₹65</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DC · CONSIDERATION -->
+    <div class="brief-panel" id="decathlon-consideration">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge consideration">Consideration</span>
+            <span class="stage-title">Be their guide, not a store</span>
+          </div>
+        </div>
+        <p class="stage-objective">Help warm audiences navigate Decathlon's vast product range for their specific activity. Reduce decision paralysis. Build trust through curated guidance and community proof.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 01 · Curation</div>
+                <div class="hook-text"><span class="hook-headline">"Starting running in 2025? You need 4 things. Not 14."</span>Positions Decathlon as the guide, not just a store. Cuts through range paralysis with authoritative simplicity.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 02 · Value proof</div>
+                <div class="hook-text"><span class="hook-headline">Visual table: competitor vs Decathlon — same quality rating, ₹2,400 difference.</span>Direct but respectful. Lets the data speak without naming names.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 03 · Volume as signal</div>
+                <div class="hook-text"><span class="hook-headline">"47,000 Indians bought this swimming kit last month."</span>Volume as social proof plus aspiration. What the community is doing becomes the call to action.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"The right kit for where you are now. Not where you want to be in five years."</div>
+              <p class="copy-desc">Tone: Practical advisor. Anti-upsell. Honest about entry-level vs. advanced. This builds long-term brand loyalty — customers who feel guided, not sold to, return. CTA: "Find your sport" → category landing page.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dc">
+              <p>Product in action — not on a shelf. Running shoes on a track, yoga mat mid-pose, cycle helmet on a bike. Split-screen comparisons work well here. Text overlays with specs (weight, material, price) in a clean tabular style. Micro-athlete creators (10K–100K) who genuinely use the gear. Authenticity over production value.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-carousel">Carousel · 5 slides</span>
+              <span class="format-badge fmt-static">Story Poll</span>
+            </div>
+            <p class="rationale-text">Carousel lets users self-select by activity (running/cycling/swimming/yoga). Story poll ("Which sport are you starting?") collects zero-party data while driving engagement. This audience is comparing options — give them a guided experience, not a single product push.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">Carousel CTR ≥ 3%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Category page dwell time</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Intent signal</div>
+                <div class="metric-value">Wishlist adds</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CPC ≤ ₹8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DC · CONVERSION -->
+    <div class="brief-panel" id="decathlon-conversion">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge conversion">Conversion</span>
+            <span class="stage-title">Price is the closer</span>
+          </div>
+        </div>
+        <p class="stage-objective">Push cart abandoners and repeat site visitors across the line. Leverage Decathlon's strongest brand asset — price — as the final conversion lever.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 01 · Personalisation</div>
+                <div class="hook-text"><span class="hook-headline">"You looked at the Kalenji running shoes. They're still ₹1,299."</span>Dynamic product ad. Personalisation plus price anchor in one frame.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 02 · Commitment device</div>
+                <div class="hook-text"><span class="hook-headline">"Your Sunday run kit is waiting. The only thing missing is you."</span>Emotional lock-in for someone already mentally committed to starting.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--deca-a)"></div>
+                <div class="hook-num">Hook 03 · Bundle value</div>
+                <div class="hook-text"><span class="hook-headline">"Full beginner running kit: shoes + shorts + bottle. ₹2,499 total."</span>Bundle eliminates multi-product decision fatigue. One clear offer, one clear price.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Your first training session costs less than dinner out."</div>
+              <p class="copy-desc">Tone: Light, confident, zero guilt. Reframe the price as the hero — Decathlon's entire brand equity is value, so lean into it at conversion. CTA: "Get it today" — present tense, not transactional "Buy Now."</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box dc">
+              <p>Minimal. Single product on white or a lifestyle close-up. Price prominently displayed — this is not the moment to hide it. Bundle: a clean flat-lay of all items together. 5-star review overlay optional. The visual's job is to remind, not introduce. 1080×1080 for cross-placement compatibility.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-dpa">Static DPA</span>
+              <span class="format-badge fmt-reel">6s Reel</span>
+            </div>
+            <p class="rationale-text">DPA delivers personalised SKU retargeting at scale without manual creative work. The 6s Reel handles the emotional reset. Split test by audience recency: 3-day visitors → DPA with exact product; 7-day visitors → bundle Reel with broader value narrative.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">ROAS ≥ 4×</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Cart recovery ≥ 18%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CAC ≤ ₹220</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Fatigue control</div>
+                <div class="metric-value">Frequency ≤ 4 / week</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /bp-decathlon -->
+</section>
+
+<!-- ═══════════════ SLURRP FARM ═══════════════ -->
+<section class="brand-section" data-brand="slurrp" id="s-slurrp">
+  <div class="brand-intro">
+    <div>
+      <div class="brand-intro-name">Slurrp<br><span class="line2">Farm</span></div>
+    </div>
+    <div class="brand-intro-meta">
+      <span class="brand-pill sf">● Food</span>
+      <p class="brand-intro-desc">Clean-label, millet-based food for kids — where nutrition meets "my toddler actually ate it." Built on ancient grains, designed for the modern Indian parent.</p>
+    </div>
+  </div>
+
+  <nav class="funnel-nav" id="fnav-slurrp">
+    <button class="funnel-tab active" onclick="switchStage('slurrp','awareness',0)">
+      Awareness <span class="f-sub">Top of funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('slurrp','consideration',1)">
+      Consideration <span class="f-sub">Mid funnel</span>
+    </button>
+    <button class="funnel-tab" onclick="switchStage('slurrp','conversion',2)">
+      Conversion <span class="f-sub">Bottom of funnel</span>
+    </button>
+  </nav>
+  <div class="funnel-progress" id="fp-slurrp">
+    <div class="fp-seg done"></div><div class="fp-seg"></div><div class="fp-seg"></div>
+  </div>
+
+  <div class="brief-panels" id="bp-slurrp">
+
+    <!-- SF · AWARENESS -->
+    <div class="brief-panel active" id="slurrp-awareness">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge awareness">Awareness</span>
+            <span class="stage-title">The parent is the audience</span>
+          </div>
+        </div>
+        <p class="stage-objective">Introduce Slurrp Farm to first-time parents (25–35, urban, Tier 1–2) overwhelmed by the "healthy kids food" category and defaulting to packaged junk by exhaustion.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 01 · Relatable struggle</div>
+                <div class="hook-text"><span class="hook-headline">"My 2-year-old rejected everything I cooked. Until I found this."</span>Opens on universal toddler feeding anxiety. Immediate parent identification before the brand even appears.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 02 · Silent contrast</div>
+                <div class="hook-text"><span class="hook-headline">Side-by-side: your kid's favourite biscuit vs. Slurrp Farm. No voiceover. Just the ingredient lists.</span>Maida, palm oil, refined sugar vs. ragi, jowar, dates. Silent. Devastating. Lets the labels do the talking.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 03 · Cultural bridge</div>
+                <div class="hook-text"><span class="hook-headline">"Your grandmother knew. Ragi makes kids strong. We just made it taste like a pancake."</span>Bridges tradition and modern convenience. Hits Indian parent nostalgia without being preachy.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Finally. Food your kid will eat and you can feel good about."</div>
+              <p class="copy-desc">Tone: Warm, empathetic, zero parenting guilt. Acknowledge the struggle before the solution. The brand's job at awareness is to be seen as "on the parent's side." Not preachy about nutrition — save that for consideration.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box sf">
+              <p>Warm kitchen-table aesthetic. Natural light. Messy high chairs — real toddler feeding chaos, not studio-clean. Palette: earthy mustards, warm whites, millet browns. Grain texture as design motif. Avoid the sterile "health food" look. Feel like a home-cooked meal, not a pharmacy shelf. Parents in frame, not just kids.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-reel">Reel · 15–20s</span>
+            </div>
+            <p class="rationale-text">Parent content is heavily Reel-driven — the "toddler eating" niche is enormous on Instagram. A real toddler eating and reacting with a clean super overlay has native virality. Saves are very high when parents think "I need to try this." Save rate outperforms likes as a quality signal for this audience.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">Save rate ≥ 4%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Comment sentiment (qual)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Intent signal</div>
+                <div class="metric-value">DM enquiries about products</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Efficiency</div>
+                <div class="metric-value">CPM ≤ ₹90</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SF · CONSIDERATION -->
+    <div class="brief-panel" id="slurrp-consideration">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge consideration">Consideration</span>
+            <span class="stage-title">Answer every parent objection</span>
+          </div>
+        </div>
+        <p class="stage-objective">Educate warm audiences on ingredient quality and range. Help parents move from "this looks good" to "this is exactly what my child needs at this stage."</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 01 · Credentialed info</div>
+                <div class="hook-text"><span class="hook-headline">"What is ragi and why do Indian paediatricians recommend it for toddlers?"</span>Taps into the research behaviour of aware parents. Soft science hook with authority backing.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 02 · Lifecycle reveal</div>
+                <div class="hook-text"><span class="hook-headline">"From 6 months to 6 years — here's what goes in the lunchbox at every stage."</span>Shows range relevance across the entire parenting journey. One brand, every meal, every age.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 03 · Expert in the wild</div>
+                <div class="hook-text"><span class="hook-headline">"I'm a paediatric nutritionist and this is the only packaged brand in my kitchen."</span>Expert endorsement in authentic UGC style. Credibility plus relatability in one frame.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"Every ingredient earns its place. Here's why ragi beats refined wheat for growing kids."</div>
+              <p class="copy-desc">Tone: Knowledgeable friend, not health lecturer. Give parents the "why" without making them feel judged for their current choices. Specific nutrition claims with context. CTA: "See full ingredient list" → PDP transparency section.</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box sf">
+              <p>Ingredient transparency: open packets with grains visible, clean label close-ups. Cooking process showing prep in under 5 minutes. Age-stage colour coding across carousel slides (different pastel per age band). Nutritionist creator in casual home setting — credibility markers visible without the white coat.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-carousel">Carousel · 6–8 slides</span>
+            </div>
+            <p class="rationale-text">Parent research behaviour is thorough — they will swipe all 8 slides if genuinely interested. Each slide answers one concern: ingredients, allergens, sugar content, age-appropriateness, taste proof, prep time. Also performs well as a saved reference card ("I'll need this when baby turns 6 months").</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">Full carousel swipe ≥ 45%</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">PDP scroll depth</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Intent signal</div>
+                <div class="metric-value">Subscription page visits</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CPC ≤ ₹15</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SF · CONVERSION -->
+    <div class="brief-panel" id="slurrp-conversion">
+      <div class="stage-header">
+        <div>
+          <div class="stage-title-row">
+            <span class="stage-badge conversion">Conversion</span>
+            <span class="stage-title">De-risk the first order</span>
+          </div>
+        </div>
+        <p class="stage-objective">Convert warm parents into first-time buyers. Remove price hesitation and trial risk. Drive the starter pack or first subscription purchase.</p>
+      </div>
+      <div class="brief-body">
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Hook Options</div>
+            <div class="hook-cards">
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 01 · Trial reduction</div>
+                <div class="hook-text"><span class="hook-headline">"Not sure if your toddler will like it? Start with the ₹199 trial pack."</span>De-risks the decision entirely. Lower commitment = higher first conversion for a new food brand.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 02 · Value math</div>
+                <div class="hook-text"><span class="hook-headline">"₹2,499/month feeds a toddler clean for 30 days. That's ₹83 per day."</span>Monthly value calculation positions subscription as the smart, responsible parent choice.</div>
+              </div>
+              <div class="hook-card">
+                <div class="hook-card-accent" style="background:var(--slurrp-a)"></div>
+                <div class="hook-num">Hook 03 · Social proof + scarcity</div>
+                <div class="hook-text"><span class="hook-headline">"4,200 parents ordered this week. Ragi pancake mix restocks Tuesday."</span>FOMO without manipulation. Real scarcity signals product quality and high community demand.</div>
+              </div>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Copy Angle</div>
+            <div class="copy-box">
+              <div class="copy-headline">"4,200 toddlers tried it this week. Yours deserves a turn."</div>
+              <p class="copy-desc">Tone: Gentle FOMO + community belonging. No guilt, no fear. The purchase should feel like joining a community of aware parents. CTA: "Try the starter pack" — specific, low-risk, not transactional "Buy Now."</p>
+            </div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="s-block">
+            <div class="s-label">Visual Direction</div>
+            <div class="visual-box sf">
+              <p>Product hero on warm linen. Happy child eating softly blurred in the background. Star ratings prominently overlaid. Trial pack offer: the small pack front-and-centre — make the low-commitment option the visual hero. Subscription: box unboxing 6s Reel. Warm, safe, trustworthy — conversions in kids' food are entirely trust-dependent.</p>
+            </div>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Format & Rationale</div>
+            <div class="format-row">
+              <span class="format-badge fmt-static">Static (trial offer)</span>
+              <span class="format-badge fmt-reel">6s Reel (subscription)</span>
+            </div>
+            <p class="rationale-text">Two parallel conversion paths. Static serves the trial pack to hesitant first-timers (price-sensitive). The 6s Reel targets parents ready to commit to subscription. Split test by recency: 3-day visitors → trial offer; 7-day visitors → subscription narrative.</p>
+          </div>
+          <div class="s-block">
+            <div class="s-label">Success Metrics</div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-label">Primary KPI</div>
+                <div class="metric-value">ROAS ≥ 3× trial / 5× sub</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Secondary</div>
+                <div class="metric-value">Trial → subscription rate</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">LTV signal</div>
+                <div class="metric-value">Repeat purchase (30-day)</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Cost target</div>
+                <div class="metric-value">CAC ≤ ₹280 first order</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /bp-slurrp -->
+</section>
+
+<footer class="site-footer">
+  <div class="footer-left">Creative Brief Studio — Portfolio Work</div>
+  <div class="footer-right">3 Brands · 9 Briefs · Full Funnel · 2025</div>
+</footer>
+
+<script>
+function switchBrand(brand) {
+  document.querySelectorAll('.brand-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + brand).classList.add('active');
+  const map = { dotkey: 'dk', decathlon: 'dc', slurrp: 'sf' };
+  document.querySelectorAll('.brand-tab.' + map[brand]).forEach(t => t.classList.add('active'));
+}
+
+function switchStage(brand, stage, idx) {
+  const prefix = brand + '-';
+  document.querySelectorAll('#bp-' + brand + ' .brief-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#fnav-' + brand + ' .funnel-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(prefix + stage).classList.add('active');
+  const tabs = document.querySelectorAll('#fnav-' + brand + ' .funnel-tab');
+  tabs[idx].classList.add('active');
+  const segs = document.querySelectorAll('#fp-' + brand + ' .fp-seg');
+  segs.forEach((s, i) => s.classList.toggle('done', i <= idx));
+}
+</script>
+</body>
+</html>
